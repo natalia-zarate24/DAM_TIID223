@@ -1,9 +1,22 @@
 import React, { useState } from 'react';
 import {View,SafeAreaView,Text,TextInput,Pressable,StyleSheet,} from 'react-native';
+import { agregarUsuario } from '../services/usuariosService';
 
 export default function App() {
   const [nombre, setNombre] = useState('');
   const [edad, setEdad] = useState('');
+  const [mensaje, setMensaje] = useState('');
+
+  const registrarUsuario = async () => {
+    try {
+      await agregarUsuario(nombre, edad);
+      setMensaje('Usuario registrado');
+      setNombre('');
+      setEdad('');
+    } catch (error) {
+      setMensaje(error.message);
+    }
+  };
 
   return (
     <SafeAreaView style={styles.container}>
@@ -29,7 +42,9 @@ export default function App() {
           onChangeText={setEdad}
         />
 
-        <Pressable style={styles.boton}>
+        <Text>{mensaje}</Text>
+
+        <Pressable style={styles.boton} onPress={registrarUsuario}>
           <Text style={styles.textoBoton}>
             Agregar Usuario
           </Text>
